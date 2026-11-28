@@ -41,34 +41,100 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
     <div className="pt-24 pb-24 max-w-6xl mx-auto px-4 sm:px-6 space-y-20">
       {/* ===================== EDITORIAL BIO & PHILOSOPHY ===================== */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Column: Portrait & Live Telemetry Badge */}
+        {/* Left Column: Interactive System Telemetry / HUD Monogram Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
           className="lg:col-span-5 relative"
         >
-          <div className="relative aspect-square max-w-md mx-auto rounded-3xl overflow-hidden border border-[#111D4A] shadow-[0_20px_50px_rgba(4,8,20,0.8)] group">
-            <img
-              src="/src/assets/images/hero_developer_portrait_1794463256351.jpg"
-              alt={PORTFOLIO_OWNER.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040814] via-transparent to-transparent opacity-80" />
+          <div className="relative aspect-square max-w-md mx-auto rounded-3xl overflow-hidden bg-[#040814] border border-[#111D4A] shadow-[0_20px_50px_rgba(4,8,20,0.85)] p-6 flex flex-col justify-between group">
+            {/* Subtle Ambient Radial Glows */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(0,245,212,0.12),rgba(139,92,246,0.08)_45%,transparent_75%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-grid-cyber opacity-40 pointer-events-none" />
 
-            {/* Float badge */}
-            <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-[#0A1128]/90 backdrop-blur-md border border-[#111D4A] flex items-center justify-between">
-              <div>
-                <div className="text-xs font-mono text-[#00F5D4] font-semibold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#00F5D4] animate-pulse" />
-                  <span>{PORTFOLIO_OWNER.status}</span>
+            {/* Top HUD Header */}
+            <div className="relative z-10 flex items-center justify-between text-[11px] font-mono">
+              <span className="text-[#00F5D4] tracking-wider font-semibold">
+                PULSELABS // AYAN SHAYAN
+              </span>
+              <span className="text-slate-400">SYS.PROFILE</span>
+            </div>
+
+            {/* Center Animated Geometric Rings & Monogram */}
+            <div className="relative z-10 flex-1 flex items-center justify-center my-2">
+              <div className="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+                {/* Outer Rotating Cyan Ring */}
+                <motion.svg
+                  viewBox="0 0 220 220"
+                  className="absolute inset-0 w-full h-full"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+                >
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="102"
+                    fill="none"
+                    stroke="rgba(0, 245, 212, 0.25)"
+                    strokeWidth="1"
+                    strokeDasharray="10 8 2 8"
+                  />
+                  <circle
+                    cx="110"
+                    cy="8"
+                    r="2.5"
+                    fill="#00F5D4"
+                  />
+                </motion.svg>
+
+                {/* Middle Counter-Rotating Violet Ring */}
+                <motion.svg
+                  viewBox="0 0 220 220"
+                  className="absolute inset-0 w-full h-full"
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                >
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="82"
+                    fill="none"
+                    stroke="rgba(139, 92, 246, 0.35)"
+                    strokeWidth="1.25"
+                    strokeDasharray="24 12"
+                  />
+                  <circle
+                    cx="192"
+                    cy="110"
+                    r="2.5"
+                    fill="#8B5CF6"
+                  />
+                </motion.svg>
+
+                {/* Inner Subtle Static Ring */}
+                <div className="absolute w-32 h-32 rounded-full border border-[#3B82F6]/30 bg-[#0A1128]/70 backdrop-blur-md shadow-[0_0_30px_rgba(0,245,212,0.12)] group-hover:border-[#00F5D4]/60 group-hover:shadow-[0_0_40px_rgba(0,245,212,0.22)] transition-all duration-500 flex flex-col items-center justify-center">
+                  <span className="font-mono text-2xl font-extrabold tracking-tight bg-gradient-to-r from-[#00F5D4] via-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent">
+                    PL
+                  </span>
+                  <span className="font-mono text-[10px] text-slate-400 tracking-widest mt-0.5">
+                    PULSELABS
+                  </span>
                 </div>
-                <div className="text-xs text-slate-300 mt-0.5">{PORTFOLIO_OWNER.location}</div>
               </div>
-              <div className="text-right font-mono">
-                <div className="text-xs text-slate-400">Experience</div>
-                <div className="text-sm font-bold text-white">{PORTFOLIO_OWNER.experienceYears}</div>
+            </div>
+
+            {/* Bottom Live Telemetry Readout Card */}
+            <div className="relative z-10 p-3.5 rounded-2xl bg-[#0A1128]/90 backdrop-blur-md border border-[#111D4A] flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-[11px] font-mono text-[#00F5D4] font-semibold flex items-center gap-1.5 truncate">
+                  <span className="w-2 h-2 rounded-full bg-[#00F5D4] animate-pulse shrink-0" />
+                  <span className="truncate">AVAILABLE FOR FREELANCE · REMOTE / GLOBAL</span>
+                </div>
+              </div>
+              <div className="pt-2 border-t border-[#111D4A]/70 flex items-center justify-between text-xs font-mono">
+                <span className="text-slate-400">Focus:</span>
+                <span className="text-white font-semibold">AI &amp; Data Systems</span>
               </div>
             </div>
           </div>
@@ -83,38 +149,38 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111D4A]/80 border border-[#00F5D4]/40 text-[#00F5D4] text-xs font-mono">
             <UserCheck className="w-3.5 h-3.5" />
-            <span>ANALYTICAL PROFILE & CORE PHILOSOPHY</span>
+            <span>ANALYTICAL PROFILE &amp; CORE PHILOSOPHY</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
-            Bridging Data Analytics, AI Engineering, and High-Speed Web Interfaces
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug text-balance">
+            Turning Raw Datasets and AI Models Into Focused, Interactive Web Apps
           </h1>
 
           <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p>
-              I am an AI, Data Science & Intelligent Web Systems Builder. Most technical products suffer from a critical chasm: powerful machine learning pipelines and complex SQL datasets are often trapped behind clunky, sluggish interfaces that obscure value.
+              I run <strong className="text-white">PULSELABS</strong> as an independent builder focused on Data Analytics, statistical tooling, and practical AI web applications. Too often, valuable CSV datasets and scientific workflows sit locked inside notebooks instead of clean interfaces people can actually explore.
             </p>
             <p>
-              My practice is built on closing that gap. By combining the mathematical rigor of <strong className="text-white">Data Analytics & ML modeling</strong> with <strong className="text-[#00F5D4]">modern React 19 / TypeScript</strong> architectures, I deliver freelance systems that don't just compute correctly—they present insights with sub-second latency and visual elegance.
+              My workflow pairs <strong className="text-white">deterministic TypeScript and Python math</strong> with <strong className="text-[#00F5D4]">React, Tailwind CSS, and Recharts</strong>. In live builds like <strong className="text-white">MetricPulse AI</strong> and <strong className="text-white">DataPulse AI</strong>, calculations like schema profiling, KDE curves, hexbin aggregation, and currency conversion run reliably in-browser alongside stateless serverless Gemini proxies.
             </p>
             <p>
-              Whether engineering prompt chains that calibrate AI cadence to achieve &lt;10% detection, or composing multi-axis Recharts dashboards for real-time MRR analytics, I focus exclusively on production-grade deliverables that founders and teams can rely on from day one.
+              For scientific and domain-specific products like <strong className="text-white">BioLens AI</strong>, I keep statistical computation—OLS linear regression, Pearson correlation, and Z-score outlier detection—strictly separate from LLM synthesis so every chart, brief, and export stays grounded in verifiable numbers.
             </p>
           </div>
 
           {/* Core Strengths Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3 rounded-xl bg-[#0A1128] border border-[#111D4A]">
-              <span className="text-[10px] font-mono text-slate-400 uppercase">Speed</span>
-              <div className="text-sm font-bold text-white mt-0.5">Sub-85ms Render</div>
+              <span className="text-[10px] font-mono text-slate-400 uppercase">Architecture</span>
+              <div className="text-sm font-bold text-white mt-0.5">Client + Serverless</div>
             </div>
             <div className="p-3 rounded-xl bg-[#0A1128] border border-[#111D4A]">
               <span className="text-[10px] font-mono text-slate-400 uppercase">Integrity</span>
               <div className="text-sm font-bold text-white mt-0.5">Strict TypeScript</div>
             </div>
             <div className="p-3 rounded-xl bg-[#0A1128] border border-[#111D4A]">
-              <span className="text-[10px] font-mono text-slate-400 uppercase">Delivery</span>
-              <div className="text-sm font-bold text-[#00F5D4] mt-0.5">&lt; 7-Day Sprint</div>
+              <span className="text-[10px] font-mono text-slate-400 uppercase">Focus</span>
+              <div className="text-sm font-bold text-[#00F5D4] mt-0.5">AI &amp; Data Systems</div>
             </div>
           </div>
         </motion.div>
@@ -150,10 +216,10 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
             Technical Matrix
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Skill & Stack Proficiency Visualizer
+            Skill &amp; Stack Proficiency Visualizer
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Select a core engineering pillar to inspect proficiency distributions and domain expertise.
+            Select a core engineering pillar to inspect live system coverage and applied production workflows.
           </p>
         </motion.div>
 
@@ -216,42 +282,57 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
           {/* Left: Recharts Bar Visualization */}
           <div className="lg:col-span-6 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400 uppercase">Proficiency Index</span>
+              <span className="text-xs font-mono text-slate-400 uppercase">Applied System Coverage</span>
               <span className="text-xs font-mono text-[#00F5D4]">{activePillar.title}</span>
             </div>
 
-            <div className="w-full h-[260px] bg-[#040814]/60 p-3 rounded-xl border border-[#111D4A]">
-              <ResponsiveContainer width="100%" height={235}>
+            <div className="w-full h-[270px] bg-[#040814]/60 p-3 rounded-xl border border-[#111D4A]">
+              <ResponsiveContainer width="100%" height={245}>
                 <BarChart
                   layout="vertical"
                   data={activePillar.skills}
-                  margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
+                  margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
                 >
-                  <XAxis type="number" domain={[0, 100]} stroke="#64748B" tick={{ fontSize: 10, fill: '#94A3B8' }} />
+                  <XAxis
+                    type="number"
+                    domain={[0, 5]}
+                    allowDecimals={false}
+                    stroke="#64748B"
+                    tick={{ fontSize: 10, fill: '#94A3B8', fontFamily: 'JetBrains Mono' }}
+                  />
                   <YAxis
                     dataKey="name"
                     type="category"
                     stroke="#64748B"
-                    tick={{ fontSize: 10, fill: '#E2E8F0', width: 90 }}
-                    width={90}
+                    tick={{ fontSize: 11, fill: '#E2E8F0', fontFamily: 'JetBrains Mono' }}
+                    width={140}
+                    interval={0}
                   />
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#0A1128',
-                      borderColor: '#111D4A',
-                      color: '#FFF',
-                      fontSize: '12px',
-                      fontFamily: 'JetBrains Mono'
+                    cursor={{ fill: 'rgba(17, 29, 74, 0.4)' }}
+                    content={({ active, payload }) => {
+                      if (!active || !payload || !payload.length) return null;
+                      const item = payload[0].payload;
+                      return (
+                        <div className="p-2.5 rounded-lg bg-[#0A1128] border border-[#111D4A] shadow-xl font-mono text-xs space-y-1">
+                          <div className="text-white font-semibold">{item.name}</div>
+                          <div className="text-[#00F5D4] text-[11px]">{item.badge}</div>
+                          <div className="text-slate-400 text-[10px]">
+                            Applied Across: {item.appliedAcross}
+                          </div>
+                        </div>
+                      );
                     }}
                   />
                   <Bar
-                    dataKey="level"
+                    dataKey="appliedCount"
                     radius={[0, 4, 4, 0]}
+                    barSize={18}
                     isAnimationActive={true}
                     animationDuration={700}
                     animationEasing="ease-out"
                   >
-                    {activePillar.skills.map((entry, index) => (
+                    {activePillar.skills.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={pillarColors[activePillarIndex % pillarColors.length]} />
                     ))}
                   </Bar>
@@ -264,7 +345,7 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
           <div className="lg:col-span-6 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-slate-400 uppercase">Skill Breakdown</span>
-              <span className="text-[11px] font-mono text-slate-500">6 Verified Invariants</span>
+              <span className="text-[11px] font-mono text-slate-500">Live Project Stack</span>
             </div>
 
             <AnimatePresence mode="wait">
@@ -285,52 +366,48 @@ export const About: React.FC<AboutProps> = ({ onNavigate }) => {
                 }}
                 className="space-y-2.5"
               >
-                {activePillar.skills.map((skill, i) => (
-                  <motion.div
-                    key={skill.name}
-                    variants={{
-                      hidden: { opacity: 0, x: 14, scale: 0.98 },
-                      visible: {
-                        opacity: 1,
-                        x: 0,
-                        scale: 1,
-                        transition: {
-                          duration: 0.35,
-                          ease: [0.16, 1, 0.3, 1]
-                        }
-                      }
-                    }}
-                    className="p-3 rounded-xl bg-[#040814]/70 border border-[#111D4A] flex items-center justify-between hover:border-[#00F5D4]/40 transition-colors group"
-                  >
-                    <div>
-                      <div className="text-xs font-semibold text-white group-hover:text-[#00F5D4] transition-colors">
-                        {skill.name}
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-400">
-                        Domain: <span className="text-[#3B82F6]">{skill.category}</span> · Tenure: {skill.experience}
-                      </div>
-                    </div>
+                {activePillar.skills.map((skill) => {
+                  const badgeStyles =
+                    skill.badge === 'Core Stack'
+                      ? 'bg-[#00F5D4]/10 text-[#00F5D4] border-[#00F5D4]/30'
+                      : skill.badge === 'Serverless'
+                      ? 'bg-[#8B5CF6]/10 text-[#A78BFA] border-[#8B5CF6]/30'
+                      : 'bg-[#3B82F6]/10 text-[#60A5FA] border-[#3B82F6]/30';
 
-                    <div className="text-right">
-                      <span className="font-mono text-xs font-bold text-[#00F5D4] tabular-nums">
-                        {skill.level}%
-                      </span>
-                      <div className="w-20 bg-[#111D4A] h-1.5 rounded-full overflow-hidden mt-1">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ backgroundColor: pillarColors[activePillarIndex % pillarColors.length] }}
-                          initial={{ width: '0%' }}
-                          animate={{ width: `${skill.level}%` }}
-                          transition={{
-                            duration: 0.75,
-                            delay: 0.1 + i * 0.06,
+                  return (
+                    <motion.div
+                      key={skill.name}
+                      variants={{
+                        hidden: { opacity: 0, x: 14, scale: 0.98 },
+                        visible: {
+                          opacity: 1,
+                          x: 0,
+                          scale: 1,
+                          transition: {
+                            duration: 0.35,
                             ease: [0.16, 1, 0.3, 1]
-                          }}
-                        />
+                          }
+                        }
+                      }}
+                      className="p-3 rounded-xl bg-[#040814]/70 border border-[#111D4A] flex items-center justify-between gap-3 hover:border-[#00F5D4]/40 transition-colors group"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-white group-hover:text-[#00F5D4] transition-colors truncate">
+                          {skill.name}
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">
+                          Applied Across: <span className="text-slate-200">{skill.appliedAcross}</span>
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+
+                      <span
+                        className={`px-2.5 py-1 rounded-lg border font-mono text-[10px] font-semibold whitespace-nowrap shrink-0 ${badgeStyles}`}
+                      >
+                        {skill.badge}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </div>

@@ -37,9 +37,7 @@ const CATEGORIES = [
   'All Systems',
   'Data Analytics',
   'Statistical AI',
-  'Scientific AI',
-  'SaaS Dashboards',
-  'Generative AI'
+  'Scientific AI'
 ] as const;
 
 export const Projects: React.FC<ProjectsProps> = ({ onInspectArchitecture, onNavigate }) => {

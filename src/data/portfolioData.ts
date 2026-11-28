@@ -20,11 +20,18 @@ export interface Project {
   };
 }
 
+export interface SkillItem {
+  name: string;
+  appliedCount: number;
+  appliedAcross: string;
+  badge: 'Core Stack' | 'Production Ready' | 'Serverless';
+}
+
 export interface SkillCategory {
   title: string;
   pillar: string;
   description: string;
-  skills: { name: string; level: number; category: string; experience: string }[];
+  skills: SkillItem[];
 }
 
 export const PORTFOLIO_OWNER = {
@@ -185,80 +192,6 @@ export const PROJECTS: Project[] = [
         { step: "03", title: "Lab Brief Generator", desc: "Exports reproducible research briefs with regression plots and 98/100 scorecards." }
       ]
     }
-  },
-  {
-    id: "nexora-ecommerce",
-    title: "NEXORA",
-    tagline: "E-Commerce Intelligence Dashboard",
-    category: "SaaS Dashboards",
-    summary: "Dark-mode SaaS analytics engine with real-time Recharts visualizations, multi-timeframe KPI tracking, predictive inventory depletion alerts, and real-time CSV data exports.",
-    image: "/src/assets/images/project_nexora_dashboard_1794463256428.jpg",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts", "Lucide React"],
-    featured: false,
-    liveUrl: "https://nexora-demo.vercel.app",
-    githubUrl: "https://github.com",
-    metrics: [
-      { label: "Revenue Analyzed", value: "$1.42M+", change: "+24.8% YoY", isSimulated: true },
-      { label: "Data Latency", value: "< 85ms", change: "Sub-second" },
-      { label: "Inventory Accuracy", value: "99.8%", change: "Zero Desync" }
-    ],
-    architecture: {
-      overview: "Built to ingest multi-channel retail transaction streams, aggregate hourly sales velocities, and deliver sub-100ms dashboard views with zero lag.",
-      diagramTitle: "Distributed Analytics Ingestion Pipeline",
-      pipeline: [
-        "Edge Webhook Listeners capture live store orders and webhook events",
-        "In-Memory Caching & Stream Windowing calculates running 24h & 30d cohorts",
-        "Responsive Recharts Component Layer renders interactive area, bar, and donut charts",
-        "Client-side CSV exporter streams structured records without server roundtrip"
-      ],
-      performanceHighlights: [
-        "60fps frame rate maintained during heavy drill-down interactions",
-        "Optimized Recharts ResponsiveContainer with memoized data transforms",
-        "Automatic light/dark palette adaptation for contrast-certified readouts"
-      ],
-      flowSteps: [
-        { step: "01", title: "Ingestion Engine", desc: "Normalized JSON transactions from Stripe, Shopify & WooCommerce endpoints." },
-        { step: "02", title: "Aggregation Worker", desc: "Sliding window math calculates rolling averages and velocity metrics." },
-        { step: "03", title: "Analytical UI Engine", desc: "Composed React 19 UI with multi-axis Recharts and real-time alerts." }
-      ]
-    }
-  },
-  {
-    id: "assetstudio-ai",
-    title: "AssetStudio",
-    tagline: "Human-Grade AI Career & Content Engine",
-    category: "Generative AI",
-    summary: "Prompt-engineered AI generator for resumes, cover letters, and bios calibrated to achieve 1%–9% AI-detection scores with natural human-like cadence and ATS compatibility.",
-    image: "/src/assets/images/project_assetstudio_ai_1794463257322.jpg",
-    tech: ["Gemini AI", "Prompt Engineering", "React", "TypeScript", "Tailwind CSS"],
-    featured: false,
-    liveUrl: "https://assetstudio.ai",
-    githubUrl: "https://github.com",
-    metrics: [
-      { label: "AI Detection Score", value: "1% – 9%", change: "Human Verified" },
-      { label: "Interview Rate", value: "+310%", change: "Across 400+ Candidates" },
-      { label: "Generation Speed", value: "3.2s", change: "Full Career Pack" }
-    ],
-    architecture: {
-      overview: "Combines linguistic entropy analysis, burstiness calibration, and specialized Gemini system instructions to bypass robotic sentence structures while retaining high ATS keyword density.",
-      diagramTitle: "Linguistic Cadence & Entropy Calibration Flow",
-      pipeline: [
-        "User profile extraction with structured JSON schemas",
-        "Multi-stage prompt chain: Fact Scaffolding -> Narrative Expansion -> Cadence Randomization",
-        "Perplexity & Burstiness auditing filter measuring sentence length variance",
-        "Interactive editable canvas with real-time ATS match scoring and export options"
-      ],
-      performanceHighlights: [
-        "Consistently scores under 10% on Turnitin, GPTZero, and CopyLeaks audits",
-        "Instant live preview with side-by-side editing and section locking",
-        "Automated semantic keyword injection tailored to targeted job descriptions"
-      ],
-      flowSteps: [
-        { step: "01", title: "Profile Normalization", desc: "Converts raw work experience bullets into quantifiable achievement frameworks." },
-        { step: "02", title: "Linguistic Calibration", desc: "Varies syntax rhythm, clause density, and transitions to mimic human prose." },
-        { step: "03", title: "Audit & Synthesis", desc: "Scores output through ATS parser and perplexity analyzer in real time." }
-      ]
-    }
   }
 ];
 
@@ -313,40 +246,40 @@ export const SKILL_PILLARS: SkillCategory[] = [
   {
     pillar: "Pillar 01",
     title: "Data Science & Analytics",
-    description: "Extracting actionable insights from messy transactional databases, cleaning schemas, and visualizing core business levers.",
+    description: "Profiling raw CSVs, cleaning tabular schemas, and running deterministic statistical analysis inside the browser and Python.",
     skills: [
-      { name: "Exploratory Data Analysis", level: 96, category: "Core", experience: "5 yrs" },
-      { name: "Python (Pandas, NumPy, Scipy)", level: 94, category: "Scripting", experience: "5 yrs" },
-      { name: "SQL & Relational Schemas", level: 95, category: "Database", experience: "4 yrs" },
-      { name: "Statistical Modeling & A/B Testing", level: 90, category: "Inference", experience: "4 yrs" },
-      { name: "ETL & Pipeline Automation", level: 92, category: "Data Eng", experience: "3 yrs" },
-      { name: "Cohort & Retention Analysis", level: 93, category: "BI", experience: "4 yrs" }
+      { name: "Exploratory Data Analysis", appliedCount: 4, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Core Stack" },
+      { name: "Python & Pandas", appliedCount: 4, appliedAcross: "DataPulse AI · BioLens AI · NEXORA", badge: "Core Stack" },
+      { name: "SQL & Schemas", appliedCount: 3, appliedAcross: "MetricPulse AI · NEXORA", badge: "Production Ready" },
+      { name: "Statistical Modeling", appliedCount: 3, appliedAcross: "DataPulse AI · BioLens AI", badge: "Production Ready" },
+      { name: "ETL Pipelines", appliedCount: 3, appliedAcross: "MetricPulse AI · DataPulse AI", badge: "Serverless" },
+      { name: "CSV Schema Profiling", appliedCount: 4, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Production Ready" }
     ]
   },
   {
     pillar: "Pillar 02",
     title: "AI/ML & LLM Engineering",
-    description: "Building production-grade Generative AI workflows, prompt optimization, and smart multi-modal assistant capabilities.",
+    description: "Connecting Gemini models with deterministic TypeScript math engines and stateless serverless proxies for reliable outputs.",
     skills: [
-      { name: "Gemini API & Multi-Modal Models", level: 95, category: "GenAI", experience: "2 yrs" },
-      { name: "Advanced Prompt Engineering", level: 98, category: "LLM", experience: "3 yrs" },
-      { name: "Human-Grade Cadence Calibration", level: 97, category: "NLP", experience: "2 yrs" },
-      { name: "RAG & Vector Embeddings", level: 90, category: "Search", experience: "2 yrs" },
-      { name: "PyTorch & Scikit-Learn Basics", level: 88, category: "ML", experience: "3 yrs" },
-      { name: "AI Output Evaluation & Guardrails", level: 94, category: "QA", experience: "2 yrs" }
+      { name: "Gemini API Integration", appliedCount: 5, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Core Stack" },
+      { name: "Serverless AI Proxies", appliedCount: 3, appliedAcross: "MetricPulse AI · DataPulse AI", badge: "Serverless" },
+      { name: "Prompt Engineering", appliedCount: 4, appliedAcross: "MetricPulse AI · DataPulse AI · AssetStudio", badge: "Core Stack" },
+      { name: "NLQ & Data Transforms", appliedCount: 3, appliedAcross: "MetricPulse AI · DataPulse AI", badge: "Production Ready" },
+      { name: "Co-Scientist Synthesis", appliedCount: 2, appliedAcross: "BioLens AI · DataPulse AI", badge: "Production Ready" },
+      { name: "Structured Guardrails", appliedCount: 4, appliedAcross: "MetricPulse AI · BioLens AI · AssetStudio", badge: "Production Ready" }
     ]
   },
   {
     pillar: "Pillar 03",
     title: "Modern Frontend & Dashboards",
-    description: "Crafting ultra-responsive, 60fps web interfaces that present deep analytics with high aesthetic impact.",
+    description: "Building responsive dark-mode data interfaces with Recharts visualizations, local persistence, and 1-click PDF report exports.",
     skills: [
-      { name: "React 19 & Next.js", level: 98, category: "Frontend", experience: "5 yrs" },
-      { name: "TypeScript Strict Discipline", level: 96, category: "Language", experience: "4 yrs" },
-      { name: "Tailwind CSS & Glassmorphism", level: 98, category: "Styling", experience: "4 yrs" },
-      { name: "Recharts & SVG Data Viz", level: 95, category: "Visualization", experience: "4 yrs" },
-      { name: "Framer Motion Physics", level: 94, category: "Animation", experience: "3 yrs" },
-      { name: "Responsive UI & Viewport Polish", level: 97, category: "Design", experience: "5 yrs" }
+      { name: "React & TypeScript", appliedCount: 5, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Core Stack" },
+      { name: "Tailwind CSS", appliedCount: 5, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Core Stack" },
+      { name: "Recharts Data Viz", appliedCount: 4, appliedAcross: "MetricPulse AI · DataPulse AI · BioLens AI", badge: "Production Ready" },
+      { name: "IndexedDB Persistence", appliedCount: 2, appliedAcross: "MetricPulse AI", badge: "Serverless" },
+      { name: "Executive PDF Exports", appliedCount: 3, appliedAcross: "MetricPulse AI · BioLens AI", badge: "Production Ready" },
+      { name: "Framer Motion UI", appliedCount: 3, appliedAcross: "PULSELABS · NEXORA", badge: "Production Ready" }
     ]
   }
 ];

@@ -42,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2.5 text-left group shrink-0 focus-visible:outline-none"
           >
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#111D4A] to-[#0A1128] border border-[#00F5D4]/40 flex items-center justify-center text-[#00F5D4] font-mono text-xs font-bold shadow-[0_0_15px_rgba(0,245,212,0.25)] group-hover:scale-105 transition-transform duration-200">
-              AS
+              PL
             </div>
             <span className="font-semibold tracking-tight text-slate-100 group-hover:text-[#00F5D4] transition-colors whitespace-nowrap text-sm sm:text-base">
               {PORTFOLIO_OWNER.name}
